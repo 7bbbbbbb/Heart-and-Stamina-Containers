@@ -1,0 +1,15 @@
+{
+  "type": "heart_and_stamina:crystal_cluster",
+  "config": {
+    "to_place": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "heart_and_stamina:health_crystal_block",
+        "Properties": {
+          "facing": "up",
+          "waterlogged": "false"
+        }
+      }
+    }
+  }
+}

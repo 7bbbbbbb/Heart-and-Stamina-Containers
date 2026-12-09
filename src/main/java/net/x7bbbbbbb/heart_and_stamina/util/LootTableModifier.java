@@ -53,7 +53,7 @@ public class LootTableModifier {
                     if (HeartAndStamina.AVAILABLE_MAX_STAMINA_ID != null) {
                         poolBuilder = LootPool.builder()
                                 .rolls(ConstantLootNumberProvider.create(1))
-                                .bonusRolls(ConstantLootNumberProvider.create(1))
+                                .bonusRolls(ConstantLootNumberProvider.create(HeartAndStamina.CONFIG.bonusRollsWithLuck()))
                                 .conditionally(RandomChanceLootCondition.builder(HeartAndStamina.CONFIG.lootChance()))
                                 .apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(1.0f, 3.0f)))
                                 .with(ItemEntry.builder(HeartItems.HEART_CONTAINER_SHARD))
@@ -61,7 +61,7 @@ public class LootTableModifier {
                     } else {
                         poolBuilder = LootPool.builder()
                                 .rolls(ConstantLootNumberProvider.create(1))
-                                .bonusRolls(ConstantLootNumberProvider.create(1))
+                                .bonusRolls(ConstantLootNumberProvider.create(HeartAndStamina.CONFIG.bonusRollsWithLuck()))
                                 .conditionally(RandomChanceLootCondition.builder(HeartAndStamina.CONFIG.lootChance()))
                                 .apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(1.0f, 3.0f)))
                                 .with(ItemEntry.builder(HeartItems.HEART_CONTAINER_SHARD));

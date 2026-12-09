@@ -36,5 +36,14 @@
   "text.config.heart_and_stamina_config.option.lootChance": "Chest loot chance",
   "text.config.heart_and_stamina_config.option.luckIncreasesLoot": "Luck increases chest loot",
   "text.config.heart_and_stamina_config.option.mobsDropContainers": "List of mobs that drop containers",
-  "text.config.heart_and_stamina_config.option.generateCrystals": "Crystal Worldgen features"
+  "text.config.heart_and_stamina_config.option.generateCrystals": "Crystal Worldgen features",
+  "text.config.heart_and_stamina_config.category.nestedGenConfig": "Worldgen Configuration",
+  "text.config.heart_and_stamina_config.category.nestedGenConfig.tooltip": "Rarity: Roughly one crystal per N chunks that contain a valid floor (Higher value = rarer)",
+  "text.config.heart_and_stamina_config.option.nestedGenConfig.rarityOverworld": "Rarity Overworld",
+  "text.config.heart_and_stamina_config.option.nestedGenConfig.rarityOverworld.tooltip": "Also used for Eternal Starlight",
+  "text.config.heart_and_stamina_config.option.nestedGenConfig.rarityNether": "Rarity Nether",
+  "text.config.heart_and_stamina_config.option.nestedGenConfig.rarityEnd": "Rarity End",
+  "text.config.heart_and_stamina_config.option.nestedGenConfig.rarityEnd.tooltip": "Also used for Aerial Hell",
+  "text.config.heart_and_stamina_config.option.nestedGenConfig.rarityOtherside": "Rarity Otherside",
+  "text.config.heart_and_stamina_config.option.nestedGenConfig.raritySkylands": "Rarity Terralith Skylands"
 }

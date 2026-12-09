@@ -72,6 +72,14 @@ public class ModCrystalGeneration {
                     ModPlacedFeatures.EXTRA_4_HEALTH_CRYSTAL_BLOCK_PLACED_KEY
             );
         }
+        if (HeartAndStamina.ETERNAL_STARLIGHT_AVAILABLE) {
+            RegistryKey<DimensionOptions> STARLIGHT = RegistryKey.of(RegistryKeys.DIMENSION, Identifier.of("eternal_starlight", "starlight"));
+            BiomeModifications.addFeature(
+                    context -> context.canGenerateIn(STARLIGHT),
+                    GenerationStep.Feature.UNDERGROUND_DECORATION,
+                    ModPlacedFeatures.HEALTH_CRYSTAL_BLOCK_PLACED_KEY
+            );
+        }
         if (HeartAndStamina.AVAILABLE_MAX_STAMINA_ID != null) {
             BiomeModifications.addFeature(
                     BiomeSelectors.foundInOverworld(),
@@ -129,6 +137,14 @@ public class ModCrystalGeneration {
                         BiomeSelectors.includeByKey(terralithKey1, terralithKey2, terralithKey3, terralithKey4),
                         GenerationStep.Feature.UNDERGROUND_DECORATION,
                         ModPlacedFeatures.EXTRA_4_STAMINA_CRYSTAL_BLOCK_PLACED_KEY
+                );
+            }
+            if (HeartAndStamina.ETERNAL_STARLIGHT_AVAILABLE) {
+                RegistryKey<DimensionOptions> STARLIGHT = RegistryKey.of(RegistryKeys.DIMENSION, Identifier.of("eternal_starlight", "starlight"));
+                BiomeModifications.addFeature(
+                        context -> context.canGenerateIn(STARLIGHT),
+                        GenerationStep.Feature.UNDERGROUND_DECORATION,
+                        ModPlacedFeatures.STAMINA_CRYSTAL_BLOCK_PLACED_KEY
                 );
             }
         }

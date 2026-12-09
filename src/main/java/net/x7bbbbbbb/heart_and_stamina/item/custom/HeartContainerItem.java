@@ -43,7 +43,7 @@ public class HeartContainerItem extends Item {
         }
 
         // Play sound
-        user.playSoundToPlayer(SoundEvents.BLOCK_AMETHYST_BLOCK_BREAK, SoundCategory.PLAYERS, 1.0f, 1.0f);
+        world.playSound(null, user.getX(), user.getY(), user.getZ(), SoundEvents.BLOCK_AMETHYST_BLOCK_BREAK, SoundCategory.PLAYERS, 1.0f, 1.0f);
 
         // Decrement stack
         stack.decrement(1);

@@ -36,5 +36,14 @@
   "text.config.heart_and_stamina_config.option.lootChance": "Probabilidad de botín en cofres",
   "text.config.heart_and_stamina_config.option.luckIncreasesLoot": "La suerte aumenta el botín de los cofres",
   "text.config.heart_and_stamina_config.option.mobsDropContainers": "Lista de mobs que sueltan contenedores",
-  "text.config.heart_and_stamina_config.option.generateCrystals": "Generación de Cristales en Mundo"
+  "text.config.heart_and_stamina_config.option.generateCrystals": "Generación de Cristales en Mundo",
+  "text.config.heart_and_stamina_config.category.nestedGenConfig": "Configuración de generación",
+  "text.config.heart_and_stamina_config.category.nestedGenConfig.tooltip": "Rareza: Un cristal por N chunks que contengan un suelo valido aprox. (Valores grandes = Más raro)",
+  "text.config.heart_and_stamina_config.option.nestedGenConfig.rarityOverworld": "Rareza Overworld",
+  "text.config.heart_and_stamina_config.option.nestedGenConfig.rarityOverworld.tooltip": "También utilizado para Eternal Starlight",
+  "text.config.heart_and_stamina_config.option.nestedGenConfig.rarityNether": "Rareza Nether",
+  "text.config.heart_and_stamina_config.option.nestedGenConfig.rarityEnd": "Rareza End",
+  "text.config.heart_and_stamina_config.option.nestedGenConfig.rarityEnd.tooltip": "También utilizado para Aerial Hell",
+  "text.config.heart_and_stamina_config.option.nestedGenConfig.rarityOtherside": "Rareza Otherside",
+  "text.config.heart_and_stamina_config.option.nestedGenConfig.raritySkylands": "Rareza Skylands de Terralith"
 }

@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
-      "model": "heart_and_stamina:block/health_crystal_block"
-    }
+    "facing=down": { "model": "heart_and_stamina:block/health_crystal_block", "x": 180 },
+    "facing=east": { "model": "heart_and_stamina:block/health_crystal_block", "x": 90, "y": 90 },
+    "facing=north": { "model": "heart_and_stamina:block/health_crystal_block", "x": 90 },
+    "facing=south": { "model": "heart_and_stamina:block/health_crystal_block", "x": 90, "y": 180 },
+    "facing=up": { "model": "heart_and_stamina:block/health_crystal_block" },
+    "facing=west": { "model": "heart_and_stamina:block/health_crystal_block", "x": 90, "y": 270 }
   }
 }

@@ -6,7 +6,6 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.tooltip.TooltipType;
-import net.minecraft.registry.Registries;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
@@ -33,7 +32,9 @@ public class StaminaContainerItem extends Item {
                 return TypedActionResult.fail(stack);
 
             // Increase stamina by adding an attribute modifier
-            final var attr = Registries.ATTRIBUTE.getEntry(HeartAndStamina.AVAILABLE_MAX_STAMINA_ID).map(user::getAttributeInstance).orElse(null);
+            final var attr = HeartAndStamina.getStaminaAttribute(user);
+            if (attr == null)
+                return TypedActionResult.fail(stack);
 
             // Get max stamina
             boolean hasModifier = attr.hasModifier(HeartAndStamina.STAMINA_MODIFIER_ID);
@@ -46,7 +47,7 @@ public class StaminaContainerItem extends Item {
             }
 
             // Play sound
-            user.playSoundToPlayer(SoundEvents.BLOCK_AMETHYST_BLOCK_BREAK, SoundCategory.PLAYERS, 1.0f, 1.0f);
+            world.playSound(null, user.getX(), user.getY(), user.getZ(), SoundEvents.BLOCK_AMETHYST_BLOCK_BREAK, SoundCategory.PLAYERS, 1.0f, 1.0f);
 
             // Decrement stack
             stack.decrement(1);

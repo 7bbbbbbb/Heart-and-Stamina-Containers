@@ -5,18 +5,18 @@ import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.util.Identifier;
-import net.minecraft.util.math.Direction;
-import net.minecraft.util.math.intprovider.ConstantIntProvider;
 import net.minecraft.world.gen.YOffset;
 import net.minecraft.world.gen.feature.ConfiguredFeature;
-import net.minecraft.world.gen.feature.Feature;
-import net.minecraft.world.gen.feature.FeatureConfig;
 import net.minecraft.world.gen.feature.PlacedFeature;
-import net.minecraft.world.gen.placementmodifier.*;
-import net.minecraft.world.gen.blockpredicate.BlockPredicate;
+import net.minecraft.world.gen.placementmodifier.BiomePlacementModifier;
+import net.minecraft.world.gen.placementmodifier.PlacementModifier;
+import net.minecraft.world.gen.placementmodifier.RarityFilterPlacementModifier;
 import net.x7bbbbbbb.heart_and_stamina.HeartAndStamina;
+import net.x7bbbbbbb.heart_and_stamina.world.placement.CaveFloorPlacementModifier;
 
 import java.util.List;
+
+import static java.lang.Math.abs;
 
 public class ModPlacedFeatures {
     public static final RegistryKey<PlacedFeature> HEALTH_CRYSTAL_BLOCK_PLACED_KEY = registerKey("health_crystal_block_placed");
@@ -30,138 +30,45 @@ public class ModPlacedFeatures {
     public static final RegistryKey<PlacedFeature> EXTRA_3_STAMINA_CRYSTAL_BLOCK_PLACED_KEY = registerKey("stamina_crystal_block_placed_extra_3");
     public static final RegistryKey<PlacedFeature> EXTRA_4_STAMINA_CRYSTAL_BLOCK_PLACED_KEY = registerKey("stamina_crystal_block_placed_extra_4");
 
+    // "Rarity N": roughly one crystal per N chunks that contain a valid floor
+    private static final int RARITY_OVERWORLD = abs(HeartAndStamina.CONFIG.nestedGenConfig.rarityOverworld());
+    private static final int RARITY_NETHER = abs(HeartAndStamina.CONFIG.nestedGenConfig.rarityNether());
+    private static final int RARITY_END = abs(HeartAndStamina.CONFIG.nestedGenConfig.rarityEnd());
+    private static final int RARITY_OTHERSIDE = abs(HeartAndStamina.CONFIG.nestedGenConfig.rarityOtherside());
+    private static final int RARITY_SKYLANDS = abs(HeartAndStamina.CONFIG.nestedGenConfig.raritySkylands());
+    private static final int COLUMNS = CaveFloorPlacementModifier.DEFAULT_COLUMNS;
 
     public static void bootstrap(Registerable<PlacedFeature> context) {
         var configuredFeatures = context.getRegistryLookup(RegistryKeys.CONFIGURED_FEATURE);
+        RegistryEntry<ConfiguredFeature<?, ?>> health = configuredFeatures.getOrThrow(ModConfiguredFeatures.HEALTH_CRYSTAL_BLOCK_KEY);
+        RegistryEntry<ConfiguredFeature<?, ?>> stamina = configuredFeatures.getOrThrow(ModConfiguredFeatures.STAMINA_CRYSTAL_BLOCK_KEY);
 
-        context.register(HEALTH_CRYSTAL_BLOCK_PLACED_KEY, new PlacedFeature(
-                configuredFeatures.getOrThrow(ModConfiguredFeatures.HEALTH_CRYSTAL_BLOCK_KEY),
-                List.of(
-                        RarityFilterPlacementModifier.of(2), // Rarity: 1 in 32 chunks
-                        SquarePlacementModifier.of(),
-                        HeightRangePlacementModifier.uniform(YOffset.BOTTOM, YOffset.fixed(40)),
-                        EnvironmentScanPlacementModifier.of(Direction.DOWN, BlockPredicate.solid(), BlockPredicate.IS_AIR_OR_WATER, 24),
-                        RandomOffsetPlacementModifier.vertically(
-                                ConstantIntProvider.create(1)
-                        ),
-                        BiomePlacementModifier.of() // Only place in valid biomes
-                )
-        ));
-        context.register(EXTRA_1_HEALTH_CRYSTAL_BLOCK_PLACED_KEY, new PlacedFeature(
-                configuredFeatures.getOrThrow(ModConfiguredFeatures.HEALTH_CRYSTAL_BLOCK_KEY),
-                List.of(
-                        RarityFilterPlacementModifier.of(4),
-                        SquarePlacementModifier.of(),
-                        HeightRangePlacementModifier.uniform(YOffset.fixed(0), YOffset.fixed(128)),
-                        EnvironmentScanPlacementModifier.of(Direction.DOWN, BlockPredicate.solid(), BlockPredicate.IS_AIR_OR_WATER, 24),
-                        RandomOffsetPlacementModifier.vertically(ConstantIntProvider.create(1)),
-                        BiomePlacementModifier.of()
-                )
-        ));
-        context.register(EXTRA_2_HEALTH_CRYSTAL_BLOCK_PLACED_KEY, new PlacedFeature(
-                configuredFeatures.getOrThrow(ModConfiguredFeatures.HEALTH_CRYSTAL_BLOCK_KEY),
-                List.of(
-                        RarityFilterPlacementModifier.of(4),
-                        SquarePlacementModifier.of(),
-                        HeightRangePlacementModifier.uniform(YOffset.fixed(0), YOffset.fixed(256)),
-                        EnvironmentScanPlacementModifier.of(Direction.DOWN, BlockPredicate.solid(), BlockPredicate.IS_AIR_OR_WATER, 24),
-                        RandomOffsetPlacementModifier.vertically(ConstantIntProvider.create(1)),
-                        BiomePlacementModifier.of()
-                )
-        ));
-        context.register(EXTRA_3_HEALTH_CRYSTAL_BLOCK_PLACED_KEY, new PlacedFeature(
-                configuredFeatures.getOrThrow(ModConfiguredFeatures.HEALTH_CRYSTAL_BLOCK_KEY),
-                List.of(
-                        RarityFilterPlacementModifier.of(2),
-                        SquarePlacementModifier.of(),
-                        HeightRangePlacementModifier.uniform(YOffset.fixed(0), YOffset.fixed(128)),
-                        EnvironmentScanPlacementModifier.of(Direction.DOWN, BlockPredicate.solid(), BlockPredicate.IS_AIR_OR_WATER, 24),
-                        RandomOffsetPlacementModifier.vertically(ConstantIntProvider.create(1)),
-                        BiomePlacementModifier.of()
-                )
-        ));
-        context.register(EXTRA_4_HEALTH_CRYSTAL_BLOCK_PLACED_KEY, new PlacedFeature(
-                configuredFeatures.getOrThrow(ModConfiguredFeatures.HEALTH_CRYSTAL_BLOCK_KEY),
-                List.of(
-                        RarityFilterPlacementModifier.of(2),
-                        SquarePlacementModifier.of(),
-                        HeightRangePlacementModifier.uniform(YOffset.fixed(200), YOffset.fixed(275)),
-                        EnvironmentScanPlacementModifier.of(Direction.DOWN, BlockPredicate.solid(), BlockPredicate.IS_AIR_OR_WATER, 24),
-                        RandomOffsetPlacementModifier.vertically(ConstantIntProvider.create(1)),
-                        BiomePlacementModifier.of()
-                )
-        ));
-        context.register(STAMINA_CRYSTAL_BLOCK_PLACED_KEY, new PlacedFeature(
-                configuredFeatures.getOrThrow(ModConfiguredFeatures.STAMINA_CRYSTAL_BLOCK_KEY),
-                List.of(
-                        RarityFilterPlacementModifier.of(2), // Rarity: 1 in 32 chunks
-                        SquarePlacementModifier.of(),
-                        HeightRangePlacementModifier.uniform(YOffset.BOTTOM, YOffset.fixed(40)),
-                        EnvironmentScanPlacementModifier.of(Direction.DOWN, BlockPredicate.solid(), BlockPredicate.IS_AIR_OR_WATER, 24),
-                        RandomOffsetPlacementModifier.vertically(
-                                ConstantIntProvider.create(1)
-                        ),
-                        BiomePlacementModifier.of()
-                )
-        ));
-        context.register(EXTRA_1_STAMINA_CRYSTAL_BLOCK_PLACED_KEY, new PlacedFeature(
-                configuredFeatures.getOrThrow(ModConfiguredFeatures.STAMINA_CRYSTAL_BLOCK_KEY),
-                List.of(
-                        RarityFilterPlacementModifier.of(4),
-                        SquarePlacementModifier.of(),
-                        HeightRangePlacementModifier.uniform(YOffset.fixed(0), YOffset.fixed(128)),
-                        EnvironmentScanPlacementModifier.of(Direction.DOWN, BlockPredicate.solid(), BlockPredicate.IS_AIR_OR_WATER, 24),
-                        RandomOffsetPlacementModifier.vertically(ConstantIntProvider.create(1)),
-                        BiomePlacementModifier.of()
-                )
-        ));
-        context.register(EXTRA_2_STAMINA_CRYSTAL_BLOCK_PLACED_KEY, new PlacedFeature(
-                configuredFeatures.getOrThrow(ModConfiguredFeatures.STAMINA_CRYSTAL_BLOCK_KEY),
-                List.of(
-                        RarityFilterPlacementModifier.of(4),
-                        SquarePlacementModifier.of(),
-                        HeightRangePlacementModifier.uniform(YOffset.fixed(0), YOffset.fixed(256)),
-                        EnvironmentScanPlacementModifier.of(Direction.DOWN, BlockPredicate.solid(), BlockPredicate.IS_AIR_OR_WATER, 24),
-                        RandomOffsetPlacementModifier.vertically(ConstantIntProvider.create(1)),
-                        BiomePlacementModifier.of()
-                )
-        ));
-        context.register(EXTRA_3_STAMINA_CRYSTAL_BLOCK_PLACED_KEY, new PlacedFeature(
-                configuredFeatures.getOrThrow(ModConfiguredFeatures.STAMINA_CRYSTAL_BLOCK_KEY),
-                List.of(
-                        RarityFilterPlacementModifier.of(2),
-                        SquarePlacementModifier.of(),
-                        HeightRangePlacementModifier.uniform(YOffset.fixed(0), YOffset.fixed(128)),
-                        EnvironmentScanPlacementModifier.of(Direction.DOWN, BlockPredicate.solid(), BlockPredicate.IS_AIR_OR_WATER, 24),
-                        RandomOffsetPlacementModifier.vertically(ConstantIntProvider.create(1)),
-                        BiomePlacementModifier.of()
-                )
-        ));
-        context.register(EXTRA_4_STAMINA_CRYSTAL_BLOCK_PLACED_KEY, new PlacedFeature(
-                configuredFeatures.getOrThrow(ModConfiguredFeatures.STAMINA_CRYSTAL_BLOCK_KEY),
-                List.of(
-                        RarityFilterPlacementModifier.of(2),
-                        SquarePlacementModifier.of(),
-                        HeightRangePlacementModifier.uniform(YOffset.fixed(200), YOffset.fixed(275)),
-                        EnvironmentScanPlacementModifier.of(Direction.DOWN, BlockPredicate.solid(), BlockPredicate.IS_AIR_OR_WATER, 24),
-                        RandomOffsetPlacementModifier.vertically(ConstantIntProvider.create(1)),
-                        BiomePlacementModifier.of()
-                )
-        ));
+        YOffset bottom = YOffset.BOTTOM;
+
+        crystal(context, HEALTH_CRYSTAL_BLOCK_PLACED_KEY, health, RARITY_OVERWORLD, bottom, YOffset.fixed(40));
+        crystal(context, EXTRA_1_HEALTH_CRYSTAL_BLOCK_PLACED_KEY, health, RARITY_NETHER, YOffset.fixed(0), YOffset.fixed(128));
+        crystal(context, EXTRA_2_HEALTH_CRYSTAL_BLOCK_PLACED_KEY, health, RARITY_END, YOffset.fixed(0), YOffset.fixed(256));
+        crystal(context, EXTRA_3_HEALTH_CRYSTAL_BLOCK_PLACED_KEY, health, RARITY_OTHERSIDE, YOffset.fixed(0), YOffset.fixed(128));
+        crystal(context, EXTRA_4_HEALTH_CRYSTAL_BLOCK_PLACED_KEY, health, RARITY_SKYLANDS, YOffset.fixed(200), YOffset.fixed(275));
+
+        crystal(context, STAMINA_CRYSTAL_BLOCK_PLACED_KEY, stamina, RARITY_OVERWORLD, bottom, YOffset.fixed(40));
+        crystal(context, EXTRA_1_STAMINA_CRYSTAL_BLOCK_PLACED_KEY, stamina, RARITY_NETHER, YOffset.fixed(0), YOffset.fixed(128));
+        crystal(context, EXTRA_2_STAMINA_CRYSTAL_BLOCK_PLACED_KEY, stamina, RARITY_END, YOffset.fixed(0), YOffset.fixed(256));
+        crystal(context, EXTRA_3_STAMINA_CRYSTAL_BLOCK_PLACED_KEY, stamina, RARITY_OTHERSIDE, YOffset.fixed(0), YOffset.fixed(128));
+        crystal(context, EXTRA_4_STAMINA_CRYSTAL_BLOCK_PLACED_KEY, stamina, RARITY_SKYLANDS, YOffset.fixed(200), YOffset.fixed(275));
+    }
+
+    private static void crystal(Registerable<PlacedFeature> context, RegistryKey<PlacedFeature> key,
+                                RegistryEntry<ConfiguredFeature<?, ?>> feature, int rarity, YOffset min, YOffset max) {
+        List<PlacementModifier> modifiers = List.of(
+                RarityFilterPlacementModifier.of(rarity),
+                new CaveFloorPlacementModifier(min, max, COLUMNS),
+                BiomePlacementModifier.of() // Only place in biomes this feature was added to
+        );
+        context.register(key, new PlacedFeature(feature, modifiers));
     }
 
     public static RegistryKey<PlacedFeature> registerKey(String name) {
         return RegistryKey.of(RegistryKeys.PLACED_FEATURE, Identifier.of(HeartAndStamina.MOD_ID, name));
-    }
-
-    private static void register(Registerable<PlacedFeature> context, RegistryKey<PlacedFeature> key, RegistryEntry<ConfiguredFeature<?, ?>> configuration,
-                                 List<PlacementModifier> modifiers) {
-        context.register(key, new PlacedFeature(configuration, List.copyOf(modifiers)));
-    }
-
-    private static <FC extends FeatureConfig, F extends Feature<FC>> void register(Registerable<PlacedFeature> context, RegistryKey<PlacedFeature> key,
-                                                                                   RegistryEntry<ConfiguredFeature<?, ?>> configuration,
-                                                                                   PlacementModifier... modifiers) {
-        register(context, key, configuration, List.of(modifiers));
     }
 }

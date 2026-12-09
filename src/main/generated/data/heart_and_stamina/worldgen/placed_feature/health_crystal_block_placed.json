@@ -1,0 +1,22 @@
+{
+  "feature": "heart_and_stamina:health_crystal_block",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 10
+    },
+    {
+      "type": "heart_and_stamina:cave_floor_search",
+      "columns": 24,
+      "min_inclusive": {
+        "above_bottom": 0
+      },
+      "max_inclusive": {
+        "absolute": 40
+      }
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

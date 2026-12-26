@@ -57,22 +57,10 @@ public class HeartAndStaminaConfigModel{
     @Sync(Option.SyncMode.OVERRIDE_CLIENT)
     @RestartRequired
     public boolean generateCrystals = true;
-    @Sync(Option.SyncMode.OVERRIDE_CLIENT)
-    @RestartRequired
-    @Nest
-    public GenConfig nestedGenConfig = new GenConfig();
 
     public static class HUDConfig {
         public int xOffset = 92;
         public int yOffset = -28;
         public String textColor = "#00FF00";
-    }
-
-    public static class GenConfig {
-        public int rarityOverworld = 10;
-        public int rarityNether = 20;
-        public int rarityEnd = 24;
-        public int rarityOtherside = 8;
-        public int raritySkylands = 7;
     }
 }

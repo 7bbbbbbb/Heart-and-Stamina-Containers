@@ -1,34 +1,23 @@
 package net.x7bbbbbbb.heart_and_stamina.world;
 
-import com.mojang.serialization.MapCodec;
+import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
+import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
+import net.minecraft.registry.RegistryKey;
+import net.minecraft.registry.RegistryKeys;
 import net.minecraft.util.Identifier;
-import net.minecraft.world.gen.feature.Feature;
-import net.minecraft.world.gen.feature.SimpleBlockFeatureConfig;
-import net.minecraft.world.gen.placementmodifier.PlacementModifier;
-import net.minecraft.world.gen.placementmodifier.PlacementModifierType;
+import net.minecraft.world.gen.GenerationStep;
 import net.x7bbbbbbb.heart_and_stamina.HeartAndStamina;
-import net.x7bbbbbbb.heart_and_stamina.world.feature.CrystalClusterFeature;
-import net.x7bbbbbbb.heart_and_stamina.world.placement.CaveFloorPlacementModifier;
 
 public final class ModWorldgenTypes {
-    public static final Feature<SimpleBlockFeatureConfig> CRYSTAL_CLUSTER = Registry.register(
-            Registries.FEATURE,
-            Identifier.of(HeartAndStamina.MOD_ID, "crystal_cluster"),
-            new CrystalClusterFeature());
-
-    public static final PlacementModifierType<CaveFloorPlacementModifier> CAVE_FLOOR_SEARCH =
-            registerModifier("cave_floor_search", CaveFloorPlacementModifier.CODEC);
-
     private ModWorldgenTypes() {
     }
 
     public static void register() {
-    }
-
-    private static <P extends PlacementModifier> PlacementModifierType<P> registerModifier(String name, MapCodec<P> codec) {
-        PlacementModifierType<P> type = () -> codec;
-        return Registry.register(Registries.PLACEMENT_MODIFIER_TYPE, Identifier.of(HeartAndStamina.MOD_ID, name), type);
+        Identifier id = Identifier.of(HeartAndStamina.MOD_ID, "crystals");
+        Registry.register(Registries.FEATURE, id, new CrystalFeature());
+        BiomeModifications.addFeature(BiomeSelectors.all(), GenerationStep.Feature.UNDERGROUND_DECORATION,
+                RegistryKey.of(RegistryKeys.PLACED_FEATURE, id));
     }
 }

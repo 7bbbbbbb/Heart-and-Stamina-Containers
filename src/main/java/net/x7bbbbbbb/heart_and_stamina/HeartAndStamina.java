@@ -19,7 +19,7 @@ import net.x7bbbbbbb.heart_and_stamina.util.LootTableModifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import net.x7bbbbbbb.heart_and_stamina.world.ModWorldgenTypes;
-import net.x7bbbbbbb.heart_and_stamina.world.gen.ModWorldGeneration;
+import net.x7bbbbbbb.heart_and_stamina.config.CrystalSpawnConfig;
 import org.jetbrains.annotations.Nullable;
 
 public class HeartAndStamina implements ModInitializer {
@@ -31,11 +31,6 @@ public class HeartAndStamina implements ModInitializer {
     public static final Identifier STAMINA_MODIFIER_ID = Identifier.of(MOD_ID, "stamina");
 
     public static Identifier AVAILABLE_MAX_STAMINA_ID = null;
-    public static Boolean AERIALHELL_AVAILABLE = false;
-    public static Boolean DEEPERDARKER_AVAILABLE = false;
-    public static Boolean ENDERSCAPE_AVAILABLE = false;
-    public static Boolean TERRALITH_AVAILABLE = false;
-    public static Boolean ETERNAL_STARLIGHT_AVAILABLE = false;
 
     @Nullable
     public static EntityAttributeInstance getStaminaAttribute(PlayerEntity player) {
@@ -51,28 +46,11 @@ public class HeartAndStamina implements ModInitializer {
         if (FabricLoader.getInstance().isModLoaded("staminafortweakers")) {
             AVAILABLE_MAX_STAMINA_ID = Identifier.of("staminafortweakers", "generic.max_stamina");
         }
-        if (FabricLoader.getInstance().isModLoaded("aerialhell")) {
-            AERIALHELL_AVAILABLE = true;
-        }
-        if (FabricLoader.getInstance().isModLoaded("deeperdarker")) {
-            DEEPERDARKER_AVAILABLE = true;
-        }
-        if (FabricLoader.getInstance().isModLoaded("enderscape")) {
-            ENDERSCAPE_AVAILABLE = true;
-        }
-        if (FabricLoader.getInstance().isModLoaded("terralith")) {
-            TERRALITH_AVAILABLE = true;
-        }
-        if (FabricLoader.getInstance().isModLoaded("eternal_starlight")) {
-            ETERNAL_STARLIGHT_AVAILABLE = true;
-        }
         HeartItems.registerModItems();
         StaminaItems.registerModItems();
         HeartAndStaminaBlocks.registerBlocks();
         LootTableModifier.modifyLootTables();
-        if (CONFIG.generateCrystals()) {
-            ModWorldGeneration.generateModWorldGen();
-        }
+        CrystalSpawnConfig.load(FabricLoader.getInstance().getConfigDir(), LOGGER);
         ServerEntityEvents.ENTITY_LOAD.register((entity, world) -> {
             if (!(entity instanceof PlayerEntity player))
                 return;

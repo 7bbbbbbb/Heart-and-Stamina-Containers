@@ -5,6 +5,8 @@ import net.minecraft.client.particle.ParticleTextureSheet;
 import net.minecraft.client.particle.SpriteBillboardParticle;
 import net.minecraft.client.world.ClientWorld;
 import net.minecraft.entity.Entity;
+import net.minecraft.block.Blocks;
+import net.x7bbbbbbb.heart_and_stamina.item.StaminaItems;
 import net.x7bbbbbbb.heart_and_stamina.particle.UpgradeParticleOptions;
 
 public class UpgradeParticle extends SpriteBillboardParticle {
@@ -15,15 +17,20 @@ public class UpgradeParticle extends SpriteBillboardParticle {
     private final Entity target;
     private final double dirX, dirY, dirZ;
     private final double radius;
-    private final float sampleU, sampleV;
 
     public UpgradeParticle(ClientWorld world, double x, double y, double z, UpgradeParticleOptions options) {
         super(world, x, y, z);
         this.target = world.getEntityById(options.entityId());
-        this.setSprite(MinecraftClient.getInstance().getItemRenderer()
-                .getModel(options.stack(), world, null, 0).getParticleSprite());
+        this.setSprite(MinecraftClient.getInstance().getBlockRenderManager().getModels()
+                .getModelParticleSprite(Blocks.SNOW_BLOCK.getDefaultState()));
+        // Snow is nearly white, so the tint below gives the final colour
+        if (options.stack().isOf(StaminaItems.STAMINA_CONTAINER)) {
+            this.setColor(0.1f, 0.9f, 0.2f);
+        } else {
+            this.setColor(0.9f, 0.05f, 0.1f);
+        }
 
-        // Random direction on a sphere, flattened so fewer shards sink into the floor
+        // Random direction on a sphere, flattened so fewer squares sink into the floor
         double gx = this.random.nextGaussian();
         double gy = this.random.nextGaussian();
         double gz = this.random.nextGaussian();
@@ -33,10 +40,8 @@ public class UpgradeParticle extends SpriteBillboardParticle {
         this.dirZ = gz / length;
         this.radius = 1.3 + this.random.nextDouble() * 0.6;
 
-        this.sampleU = this.random.nextFloat() * 3.0f;
-        this.sampleV = this.random.nextFloat() * 3.0f;
         this.maxAge = LIFETIME;
-        this.scale = 0.06f + this.random.nextFloat() * 0.04f;
+        this.scale = 0.04f;
         this.collidesWithWorld = false;
 
         if (this.target != null) {
@@ -85,30 +90,30 @@ public class UpgradeParticle extends SpriteBillboardParticle {
         return ParticleTextureSheet.TERRAIN_SHEET;
     }
 
-    // Full brightness so the shards seem to glow
+    // Full brightness so the squares seem to glow
     @Override
     public int getBrightness(float tickDelta) {
         return 0xF000F0;
     }
 
-    // Draw a random quarter-sized piece of the item texture, like vanilla item particles
+    // Every corner samples the same texel, so the quad renders as one flat colour
     @Override
     protected float getMinU() {
-        return this.sprite.getFrameU((this.sampleU + 1.0f) / 4.0f);
+        return this.sprite.getFrameU(0.5f);
     }
 
     @Override
     protected float getMaxU() {
-        return this.sprite.getFrameU(this.sampleU / 4.0f);
+        return this.sprite.getFrameU(0.5f);
     }
 
     @Override
     protected float getMinV() {
-        return this.sprite.getFrameV(this.sampleV / 4.0f);
+        return this.sprite.getFrameV(0.5f);
     }
 
     @Override
     protected float getMaxV() {
-        return this.sprite.getFrameV((this.sampleV + 1.0f) / 4.0f);
+        return this.sprite.getFrameV(0.5f);
     }
 }

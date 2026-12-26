@@ -13,7 +13,7 @@ import net.minecraft.util.Identifier;
 import net.x7bbbbbbb.heart_and_stamina.HeartAndStamina;
 
 public final class ModParticles {
-    private static final int COUNT = 32;
+    private static final int COUNT = 16;
 
     public static final ParticleType<UpgradeParticleOptions> UPGRADE = new ParticleType<>(false) {
         @Override
@@ -34,6 +34,7 @@ public final class ModParticles {
         Registry.register(Registries.PARTICLE_TYPE, Identifier.of(HeartAndStamina.MOD_ID, "upgrade"), UPGRADE);
     }
 
+    /** Sent from the server so everyone nearby sees it. */
     public static void spawnUpgrade(PlayerEntity player, ItemStack stack) {
         if (!(player.getWorld() instanceof ServerWorld world)) return;
 

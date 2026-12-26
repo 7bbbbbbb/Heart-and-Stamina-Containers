@@ -35,7 +35,8 @@
   "text.config.heart_and_stamina_config.option.showStaminaValueHUD.tooltip": "Used when a supported Stamina mod is installed.",
   "text.config.heart_and_stamina_config.option.lootChance": "Chest loot chance",
   "text.config.heart_and_stamina_config.option.luckIncreasesLoot": "Luck increases chest loot",
-  "text.config.heart_and_stamina_config.option.bonusRollsWithLuck": "Bonus rolls with luck",
   "text.config.heart_and_stamina_config.option.mobsDropContainers": "List of mobs that drop containers",
-  "text.config.heart_and_stamina_config.option.generateCrystals": "Crystal Worldgen features"
+  "text.config.heart_and_stamina_config.option.generateCrystals": "Crystal Worldgen features",
+  "text.config.heart_and_stamina_config.option.showUpgradeParticles": "Show container use particles",
+  "text.config.heart_and_stamina_config.option.showUpgradeParticles.tooltip": "Show the particle animation when a container is used"
 }

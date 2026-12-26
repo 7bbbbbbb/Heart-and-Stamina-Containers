@@ -45,6 +45,7 @@ public class HeartAndStaminaConfigModel{
     public boolean showStaminaValueHUD = true;
     @Nest
     public HUDConfig nestedHUDConfig = new HUDConfig();
+    public boolean showUpgradeParticles = true;
     public float lootChance = 0.3f;
     public boolean luckIncreasesLoot = true;
     public float bonusRollsWithLuck = 0.2f;

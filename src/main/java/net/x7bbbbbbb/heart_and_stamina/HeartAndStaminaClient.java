@@ -27,7 +27,9 @@ public class HeartAndStaminaClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         ParticleFactoryRegistry.getInstance().register(ModParticles.UPGRADE,
-                (options, world, x, y, z, vx, vy, vz) -> new UpgradeParticle(world, x, y, z, options));
+                (options, world, x, y, z, vx, vy, vz) -> HeartAndStamina.CONFIG.showUpgradeParticles()
+                        ? new UpgradeParticle(world, x, y, z, options)
+                        : null);
 
         BlockRenderLayerMap.INSTANCE.putBlock(HeartAndStaminaBlocks.HEALTH_CRYSTAL_BLOCK, RenderLayer.getCutout());
         BlockRenderLayerMap.INSTANCE.putBlock(HeartAndStaminaBlocks.STAMINA_CRYSTAL_BLOCK, RenderLayer.getCutout());

@@ -14,6 +14,7 @@ import net.minecraft.util.Identifier;
 import net.x7bbbbbbb.heart_and_stamina.block.HeartAndStaminaBlocks;
 import net.x7bbbbbbb.heart_and_stamina.config.HeartAndStaminaConfig;
 import net.x7bbbbbbb.heart_and_stamina.item.HeartItems;
+import net.x7bbbbbbb.heart_and_stamina.particle.ModParticles;
 import net.x7bbbbbbb.heart_and_stamina.item.StaminaItems;
 import net.x7bbbbbbb.heart_and_stamina.util.LootTableModifier;
 import org.slf4j.Logger;
@@ -43,6 +44,7 @@ public class HeartAndStamina implements ModInitializer {
     @Override
     public void onInitialize() {
         ModWorldgenTypes.register();
+        ModParticles.register();
         if (FabricLoader.getInstance().isModLoaded("staminafortweakers")) {
             AVAILABLE_MAX_STAMINA_ID = Identifier.of("staminafortweakers", "generic.max_stamina");
         }

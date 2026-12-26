@@ -47,13 +47,7 @@ public final class CrystalSpawnConfig {
                     "minecraft:end_highlands",
                     "minecraft:end_midlands",
                     "minecraft:small_end_islands",
-                    "enderscape:celestial_grove",
-                    "enderscape:corrupt_barrens",
-                    "enderscape:magnia_fields",
-                    "enderscape:veiled_woodlands",
-                    "enderscape:void_depths",
-                    "enderscape:void_skies",
-                    "enderscape:void_sky_islands"
+                    "#enderscape:enderscape_biomes"
                   ],
                   "min_y": 0,
                   "max_y": 256,
@@ -79,10 +73,7 @@ public final class CrystalSpawnConfig {
                   "name": "terralith_skylands",
                   "blocks": ["heart_and_stamina:health_crystal_block", "heart_and_stamina:stamina_crystal_block"],
                   "biomes": [
-                    "terralith:skylands_autumn",
-                    "terralith:skylands_spring",
-                    "terralith:skylands_summer",
-                    "terralith:skylands_winter"
+                    "#terralith:skylands"
                   ],
                   "min_y": 200,
                   "max_y": 275,

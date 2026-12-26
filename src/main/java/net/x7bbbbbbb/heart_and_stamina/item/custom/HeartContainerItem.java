@@ -15,7 +15,7 @@ import net.minecraft.util.Hand;
 import net.minecraft.util.TypedActionResult;
 import net.minecraft.world.World;
 import net.x7bbbbbbb.heart_and_stamina.HeartAndStamina;
-import net.x7bbbbbbb.heart_and_stamina.util.ItemBreakParticles;
+import net.x7bbbbbbb.heart_and_stamina.particle.ModParticles;
 
 import java.util.List;
 
@@ -46,8 +46,8 @@ public class HeartContainerItem extends Item {
         // Play sound
         world.playSound(null, user.getX(), user.getY(), user.getZ(), SoundEvents.BLOCK_AMETHYST_BLOCK_BREAK, SoundCategory.PLAYERS, 1.0f, 1.0f);
 
-        // Break particles (before the stack shrinks)
-        ItemBreakParticles.spawn(user, stack);
+        // Upgrade particles (before the stack shrinks)
+        ModParticles.spawnUpgrade(user, stack);
 
         // Decrement stack
         stack.decrement(1);
